@@ -48,9 +48,15 @@ export default async function Home() {
             <span className="hidden sm:inline">{profile.name}</span>
           </a>
           <div className="flex items-center gap-2">
-            <a href={profile.resume} download className={`${btnPrimary} min-h-10`}>
-              Download resume
-            </a>
+            {profile.showResume && (
+              <a
+                href={profile.resume}
+                download
+                className={`${btnPrimary} min-h-10`}
+              >
+                Download resume
+              </a>
+            )}
             <ThemeToggle />
           </div>
         </div>
@@ -102,9 +108,11 @@ export default async function Home() {
             <p className="mt-8 max-w-prose text-lg text-muted">{profile.batch}</p>
 
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href={profile.resume} download className={btnPrimary}>
-                Download resume
-              </a>
+              {profile.showResume && (
+                <a href={profile.resume} download className={btnPrimary}>
+                  Download resume
+                </a>
+              )}
               <a href={links.linkedin} className={btn} rel="noopener noreferrer">
                 LinkedIn
               </a>
@@ -385,11 +393,13 @@ export default async function Home() {
                   {links.githubLabel}
                 </a>
               </li>
-              <li>
-                <a href={profile.resume} download className={btnPrimary}>
-                  Download resume
-                </a>
-              </li>
+              {profile.showResume && (
+                <li>
+                  <a href={profile.resume} download className={btnPrimary}>
+                    Download resume
+                  </a>
+                </li>
+              )}
             </ul>
           </Reveal>
         </Section>
