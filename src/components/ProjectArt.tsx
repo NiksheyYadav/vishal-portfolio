@@ -1,80 +1,50 @@
-"use client";
-
-import { m } from "motion/react";
-
 /** Decorative, abstract illustration per featured project. Carries no data. */
 export function ProjectArt({ kind }: { kind: "bars" | "scan" }) {
   if (kind === "bars") {
-    const heights = [38, 62, 48, 80, 58, 92, 70];
+    const h = [34, 58, 44, 76, 52, 88, 66];
     return (
-      <svg viewBox="0 0 140 100" className="h-28 w-full" aria-hidden="true">
-        <defs>
-          <linearGradient id="bar-g" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="var(--a2)" />
-            <stop offset="1" stopColor="var(--a1)" />
-          </linearGradient>
-        </defs>
-        {[20, 40, 60, 80].map((y) => (
-          <line key={y} x1="6" x2="134" y1={y} y2={y} stroke="var(--line)" />
+      <svg viewBox="0 0 140 100" className="h-32 w-full" aria-hidden="true">
+        {[22, 42, 62, 82].map((y) => (
+          <line key={y} x1="4" x2="136" y1={y} y2={y} stroke="currentColor" strokeOpacity="0.25" />
         ))}
-        {heights.map((h, i) => (
-          <m.rect
+        {h.map((v, i) => (
+          <rect
             key={i}
-            x={12 + i * 18}
+            className="art-bar"
+            style={{ "--i": i } as React.CSSProperties}
+            x={10 + i * 18}
+            y={92 - v}
             width="11"
-            rx="3"
-            fill="url(#bar-g)"
-            initial={{ height: 0, y: 92 }}
-            whileInView={{ height: h, y: 92 - h }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.9, delay: 0.1 + i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+            height={v}
+            fill="currentColor"
           />
         ))}
-        <m.polyline
-          points="17,60 35,42 53,50 71,22 89,38 107,12 125,28"
+        <polyline
+          points="15.5,60 33.5,42 51.5,50 69.5,22 87.5,38 105.5,12 123.5,28"
           fill="none"
-          stroke="var(--a3)"
-          strokeWidth="2.5"
+          stroke="var(--ac)"
+          strokeWidth="3"
           strokeLinecap="round"
           strokeLinejoin="round"
-          initial={{ pathLength: 0 }}
-          whileInView={{ pathLength: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 1.4, delay: 0.5 }}
         />
       </svg>
     );
   }
   return (
-    <svg viewBox="0 0 140 100" className="h-28 w-full" aria-hidden="true">
-      <g transform="translate(70 50)" fill="none" stroke="var(--a2)">
-        {[18, 30, 42].map((r, i) => (
+    <svg viewBox="0 0 140 100" className="h-32 w-full" aria-hidden="true">
+      <g transform="translate(70 50)" fill="none" stroke="currentColor">
+        {[16, 28, 40].map((r, i) => (
           <circle
             key={r}
             r={r}
-            strokeOpacity={0.9 - i * 0.2}
+            strokeOpacity={0.9 - i * 0.22}
             strokeDasharray={i === 1 ? "3 5" : undefined}
           />
         ))}
-        <circle
-          r="42"
-          stroke="var(--a3)"
-          style={{
-            transformOrigin: "center",
-            animation: "ring 2.6s ease-out infinite",
-          }}
-        />
-        <path d="M-6 0h12M0 -6v12" stroke="var(--a1)" strokeWidth="2" strokeLinecap="round" />
+        <circle className="art-ring" r="40" stroke="var(--ac)" strokeWidth="2" />
+        <path d="M-6 0h12M0 -6v12" stroke="var(--ac)" strokeWidth="2.5" strokeLinecap="round" />
       </g>
-      <rect x="22" y="-4" width="96" height="3" rx="1.5" fill="var(--a2)" opacity="0.8">
-        <animateTransform
-          attributeName="transform"
-          type="translate"
-          values="0 8;0 96;0 8"
-          dur="4.5s"
-          repeatCount="indefinite"
-        />
-      </rect>
+      <rect className="art-scan" x="24" y="10" width="92" height="3" rx="1.5" fill="var(--ac)" />
     </svg>
   );
 }

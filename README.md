@@ -1,6 +1,19 @@
 # Vishal Kumar Upadhyay: portfolio
 
-Next.js (App Router) + Tailwind CSS 4 + Motion. Dark by default, static page, GitHub repos refreshed hourly. Animations respect `prefers-reduced-motion`.
+Next.js (App Router) + Tailwind CSS 4. Static page, GitHub repos refreshed hourly.
+
+## Concept
+
+The page is a data pipeline. Scrolling moves one WebGL point cloud through four stages:
+**raw data** (scatter), **clean** (lattice), **model** (clusters) and **insight** (trend line).
+Each stage has its own colour world, and his content fills the stages.
+
+- Point cloud: [OGL](https://github.com/oframe/ogl) shader, morphs on the GPU, reacts to the cursor
+- Scroll: GSAP ScrollTrigger + Lenis; headings decode with GSAP ScrambleText
+- `Ctrl/Cmd + K` opens a command menu (cmdk); `` ` `` opens a terminal (`help`, `whoami`, `sudo hire vishal`)
+- Dark by default, light mode in the top bar
+- `prefers-reduced-motion`: no smooth scroll, decode, reveals or cursor; the cloud shows a still frame per stage
+- Heavy libraries load after first paint; the hero itself is plain HTML + CSS
 
 ```bash
 npm install

@@ -1,10 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/bricolage-grotesque";
+import "@fontsource-variable/unbounded";
 import "@fontsource-variable/instrument-sans";
 import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 import { profile } from "@/data/profile";
-import { MotionProvider } from "@/components/MotionProvider";
 
 const role = profile.headline.split(" | ")[0];
 const description = `${profile.headline}. ${profile.hook} ${profile.batch}.`;
@@ -19,25 +18,18 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = {
-  themeColor: "#070912",
-};
+export const viewport: Viewport = { themeColor: "#0c0d11" };
 
-// Runs before first paint: dark by default, saved choice wins.
-const themeScript = `(function(){try{var t=localStorage.getItem("theme");var d=t?t==="dark":true;document.documentElement.classList.toggle("dark",d)}catch(_){document.documentElement.classList.add("dark")}})()`;
+// Dark is the default; only a saved "light" choice changes it, before first paint.
+const themeScript = `(function(){try{if(localStorage.getItem("theme")==="light")document.documentElement.classList.add("light")}catch(_){}})()`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className="dark" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <noscript>
-          <style>{`[style*="opacity: 0"],[style*="opacity:0"]{opacity:1!important;transform:none!important}`}</style>
-        </noscript>
       </head>
-      <body className="min-h-screen">
-        <MotionProvider>{children}</MotionProvider>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
