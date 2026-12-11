@@ -1,20 +1,16 @@
 "use client";
 
-export function ThemeToggle() {
-  function toggle() {
-    const root = document.documentElement;
-    const light = !root.classList.contains("light");
-    root.classList.toggle("light", light);
-    try {
-      localStorage.setItem("theme", light ? "light" : "dark");
-    } catch {}
-  }
+import { toggleTheme } from "@/lib/theme";
 
+export function ThemeToggle() {
   // Icons swap with CSS on the .light class, so server and client markup match.
   return (
     <button
       type="button"
-      onClick={toggle}
+      onClick={(e) => {
+        const r = e.currentTarget.getBoundingClientRect();
+        toggleTheme({ x: r.left + r.width / 2, y: r.top + r.height / 2 });
+      }}
       aria-label="Switch between light and dark theme"
       className="hud-pill grid size-11 place-items-center rounded-full transition-transform hover:rotate-12 active:scale-90"
     >

@@ -10,6 +10,7 @@ import {
   skills,
 } from "@/data/profile";
 import { scrollToId } from "@/lib/pipeline";
+import { toggleTheme } from "@/lib/theme";
 
 type Line = { kind: "in" | "out"; text: string };
 
@@ -101,15 +102,9 @@ export default function Terminal({
         setTimeout(() => scrollToId(arg), 80);
         return [];
       }
-      case "theme": {
-        const root = document.documentElement;
-        const light = !root.classList.contains("light");
-        root.classList.toggle("light", light);
-        try {
-          localStorage.setItem("theme", light ? "light" : "dark");
-        } catch {}
-        return [`theme: ${light ? "light" : "dark"}`];
-      }
+      case "theme":
+        toggleTheme();
+        return ["switching theme ..."];
       case "sudo":
         if (/hire/.test(arg)) {
           setTimeout(() => (window.location.href = `mailto:${profile.links.email}`), 600);

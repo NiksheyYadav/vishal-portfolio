@@ -67,7 +67,6 @@ function StageIntro({
 export default async function Home() {
   const repos = await getRepos(6);
   const { links } = profile;
-  const role = profile.headline.split(" | ")[0];
   const nameWords = profile.name.split(" ");
   const resume = profile.showResume ? profile.resume : null;
 
@@ -135,7 +134,8 @@ export default async function Home() {
               className="fade-up mt-6 font-display text-[clamp(1.1rem,2.3vw,1.8rem)] font-semibold tracking-tight"
               style={{ "--i": 3 } as React.CSSProperties}
             >
-              {role}
+              {profile.roles[0]}
+              <span className="mt-1 block text-ac">{profile.roles[1]}</span>
             </p>
             <p
               className="fade-up mt-3 max-w-[44ch] text-lg leading-relaxed text-mut sm:text-xl"
@@ -297,7 +297,7 @@ export default async function Home() {
                     {s.note ? (
                       <span
                         className={`mono mut w-fit text-sm ${
-                          s.note === "Learning" ? "rounded-full bg-ac px-2.5 py-0.5 font-bold text-stage" : "text-mut"
+                          (s.note === "Learning" || s.note === "In training") ? "rounded-full bg-ac px-2.5 py-0.5 font-bold text-stage" : "text-mut"
                         }`}
                       >
                         {s.note}

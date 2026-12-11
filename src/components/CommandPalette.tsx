@@ -2,6 +2,7 @@
 
 import { Command } from "cmdk";
 import { scrollToId } from "@/lib/pipeline";
+import { toggleTheme } from "@/lib/theme";
 
 export type PaletteLink = { label: string; id?: string; href?: string; hint?: string };
 
@@ -65,14 +66,7 @@ export default function CommandPalette({
           </Command.Item>
           <Command.Item
             value="Toggle light dark theme"
-            onSelect={run(() => {
-              const root = document.documentElement;
-              const light = !root.classList.contains("light");
-              root.classList.toggle("light", light);
-              try {
-                localStorage.setItem("theme", light ? "light" : "dark");
-              } catch {}
-            })}
+            onSelect={run(() => toggleTheme())}
           >
             Toggle light / dark theme
           </Command.Item>

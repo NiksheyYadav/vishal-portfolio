@@ -180,11 +180,11 @@ html.lenis body {
 }
 .mask-line > span {
   display: block;
-  animation: rise 1s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: rise 1s cubic-bezier(0.32, 0.72, 0, 1) both;
   animation-delay: calc(0.1s + var(--i, 0) * 0.11s);
 }
 .fade-up {
-  animation: fade-up 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation: fade-up 0.9s cubic-bezier(0.32, 0.72, 0, 1) both;
   animation-delay: calc(0.45s + var(--i, 0) * 0.08s);
 }
 @keyframes rise {
@@ -246,7 +246,7 @@ html.lenis body {
   z-index: -1;
   background: var(--fg);
   transform: translateY(101%);
-  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: transform 0.4s cubic-bezier(0.32, 0.72, 0, 1);
 }
 .btn:hover {
   color: var(--bg);
@@ -271,7 +271,7 @@ html.lenis body {
 
 .ulink {
   background: linear-gradient(currentColor, currentColor) 0 100% / 100% 0.12em no-repeat;
-  transition: background-size 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition: background-size 0.35s cubic-bezier(0.32, 0.72, 0, 1);
 }
 .ulink:hover {
   background-size: 0% 0.12em;
@@ -332,8 +332,8 @@ a.row:hover .mut,
   opacity: 0;
   transform: translateY(40px);
   transition:
-    opacity 0.9s cubic-bezier(0.2, 0.8, 0.2, 1),
-    transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+    opacity 0.9s cubic-bezier(0.32, 0.72, 0, 1),
+    transform 0.9s cubic-bezier(0.32, 0.72, 0, 1);
   transition-delay: var(--d, 0ms);
 }
 .rv.rv-in {
@@ -352,7 +352,7 @@ a.row:hover .mut,
 }
 .outline-text {
   color: transparent;
-  -webkit-text-stroke: 1.5px currentColor;
+  -webkit-text-stroke: 1.5px var(--fg);
 }
 
 /* ---------- Photo frame ---------- */
@@ -384,10 +384,12 @@ a.row:hover .mut,
 
 /* ---------- HUD ---------- */
 .hud-pill {
-  background: rgba(8, 9, 12, 0.82);
+  background: rgba(18, 19, 24, 0.62);
   color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(22px) saturate(1.8);
+  -webkit-backdrop-filter: blur(22px) saturate(1.8);
 }
 .rail {
   mix-blend-mode: difference;
@@ -444,7 +446,7 @@ a.row:hover .mut,
   border-radius: 1rem;
   overflow: hidden;
   box-shadow: 0 30px 80px -20px #000;
-  animation: pop 0.22s cubic-bezier(0.2, 0.8, 0.2, 1);
+  animation: pop 0.22s cubic-bezier(0.32, 0.72, 0, 1);
 }
 [cmdk-input] {
   width: 100%;
@@ -576,5 +578,126 @@ a.row:hover .mut,
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
+  }
+}
+
+/* ---------- Refinements (Apple HIG: clarity, depth, deference, touch) ---------- */
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+p,
+li {
+  text-wrap: pretty;
+}
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+/* Continuous, generous corners on surfaces */
+.panel,
+.tile {
+  border-radius: 1.25rem;
+  overflow: hidden;
+}
+.tile:active {
+  transform: scale(0.98);
+}
+/* Keep floating controls clear of notches and home indicators */
+header.pointer-events-none {
+  padding-top: env(safe-area-inset-top);
+}
+.safe-bottom {
+  bottom: calc(0.75rem + env(safe-area-inset-bottom));
+}
+@media (prefers-reduced-transparency: reduce) {
+  .hud-pill {
+    background: #121318;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  [cmdk-overlay] {
+    backdrop-filter: none;
+  }
+}
+
+/* ---------- Light mode: clean paper, soft colour washes, lighter glass ---------- */
+.light .hud-pill {
+  background: rgba(255, 255, 255, 0.7);
+  color: #0c0d11;
+  border-color: rgba(12, 13, 17, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 10px 28px -14px rgba(12, 13, 17, 0.35);
+}
+.light .scene-canvas[data-ready="true"] {
+  opacity: calc(var(--cloud, 1) * 0.5);
+}
+.light [data-stage="raw"]::before,
+.light [data-stage="model"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.light [data-stage="raw"]::before {
+  background:
+    radial-gradient(55% 45% at 86% 10%, rgba(255, 106, 43, 0.17), transparent 70%),
+    radial-gradient(45% 40% at 6% 78%, rgba(27, 44, 255, 0.1), transparent 70%);
+}
+.light [data-stage="model"]::before {
+  background:
+    radial-gradient(50% 40% at 12% 8%, rgba(10, 111, 148, 0.16), transparent 70%),
+    radial-gradient(45% 40% at 92% 85%, rgba(255, 106, 43, 0.13), transparent 70%);
+}
+.label {
+  letter-spacing: 0.01em;
+}
+
+/* ---------- Theme switch: wavy ripple reveal (see lib/theme.ts) ---------- */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+  z-index: 1;
+}
+::view-transition-new(root) {
+  z-index: 2;
+}
+html[data-vt="fade"]::view-transition-old(root) {
+  animation: vt-out 0.28s ease both;
+}
+html[data-vt="fade"]::view-transition-new(root) {
+  animation: vt-in 0.28s ease both;
+}
+@keyframes vt-out {
+  to {
+    opacity: 0;
+  }
+}
+@keyframes vt-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-contrast: more) {
+  .panel,
+  .tile {
+    background: var(--bg);
+    border-color: var(--fg);
+  }
+  .hud-pill,
+  .light .hud-pill {
+    background: var(--bg, #000);
+    border-color: currentColor;
+    backdrop-filter: none;
+  }
+  .scene-canvas[data-ready="true"] {
+    opacity: 0.3;
   }
 }

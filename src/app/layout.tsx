@@ -5,7 +5,7 @@ import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 import { profile } from "@/data/profile";
 
-const role = profile.headline.split(" | ")[0];
+const role = profile.roles.join(" and ");
 const description = `${profile.headline}. ${profile.hook} ${profile.batch}.`;
 
 export const metadata: Metadata = {
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = { themeColor: "#0c0d11" };
+export const viewport: Viewport = { themeColor: "#0c0d11", viewportFit: "cover" };
 
 // Dark is the default; only a saved "light" choice changes it, before first paint.
 const themeScript = `(function(){try{if(localStorage.getItem("theme")==="light")document.documentElement.classList.add("light")}catch(_){}})()`;

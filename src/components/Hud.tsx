@@ -96,7 +96,7 @@ export function Hud({
       </nav>
 
       {/* Mobile: compact stage chip */}
-      <div className="pointer-events-none fixed inset-x-0 bottom-3 z-30 flex justify-center lg:hidden">
+      <div className="safe-bottom pointer-events-none fixed inset-x-0 z-30 flex justify-center lg:hidden">
         <p className="hud-pill rounded-full px-4 py-2 font-mono text-xs">
           stage 0{stage + 1}/04 {stageNames[stage]}
         </p>
