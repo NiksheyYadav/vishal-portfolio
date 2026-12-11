@@ -6,13 +6,25 @@
 
 export const profile = {
   name: "Vishal Kumar Upadhyay",
-  headline: "Projects / MIS Intern",
+  headline:
+    "Data Science & AI Student | Python, SQL, MS Excel, Machine Learning, Data Analysis",
+  /** One-line pitch under the name. Every claim maps to a fact below. */
+  hook: "Leads teams, wins competitions, and has built machine learning for real-time fraud detection.",
+  /** Proof points shown as hero tiles. Each comes from Experience / Achievements. */
+  proof: [
+    { value: "1st", label: "Prize at Synergy 2024, among 504 participants" },
+    { value: "7", label: "team members led for 2 years as freelance team lead" },
+    {
+      value: "ML",
+      label: "Engineer on real-time fraud detection, Samsung Innovation Campus",
+    },
+  ],
   skillsLine: [
-    "MS Excel",
-    "MIS Reports",
+    "Python",
     "SQL",
-    "Data Management",
-    "Task Coordination",
+    "MS Excel",
+    "Machine Learning",
+    "Data Analysis",
   ],
   batch: "B.Tech CSE (Data Science), 2027 batch",
 

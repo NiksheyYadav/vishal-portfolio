@@ -4,36 +4,40 @@ import "@fontsource-variable/instrument-sans";
 import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 import { profile } from "@/data/profile";
+import { MotionProvider } from "@/components/MotionProvider";
 
-const description = `${profile.headline} skilled in MS Excel, MIS reports, SQL and data management. ${profile.batch}.`;
+const role = profile.headline.split(" | ")[0];
+const description = `${profile.headline}. ${profile.hook} ${profile.batch}.`;
 
 export const metadata: Metadata = {
-  title: `${profile.name} | ${profile.headline}`,
+  title: `${profile.name} | ${role}`,
   description,
   openGraph: {
-    title: `${profile.name} | ${profile.headline}`,
+    title: `${profile.name} | ${role}`,
     description,
     type: "website",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f7f8fa" },
-    { media: "(prefers-color-scheme: dark)", color: "#0e1116" },
-  ],
+  themeColor: "#070912",
 };
 
-// Runs before first paint so the saved / system theme never flashes.
-const themeScript = `(function(){try{var t=localStorage.getItem("theme");var d=t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches;var e=document.documentElement;e.classList.toggle("dark",d);e.classList.add("js")}catch(_){}})()`;
+// Runs before first paint: dark by default, saved choice wins.
+const themeScript = `(function(){try{var t=localStorage.getItem("theme");var d=t?t==="dark":true;document.documentElement.classList.toggle("dark",d)}catch(_){document.documentElement.classList.add("dark")}})()`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className="dark" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <noscript>
+          <style>{`[style*="opacity: 0"],[style*="opacity:0"]{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
       </head>
-      <body className="min-h-screen">{children}</body>
+      <body className="min-h-screen">
+        <MotionProvider>{children}</MotionProvider>
+      </body>
     </html>
   );
 }

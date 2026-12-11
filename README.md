@@ -1,6 +1,6 @@
 # Vishal Kumar Upadhyay: portfolio
 
-Next.js (App Router) + Tailwind CSS 4. Static page, GitHub repos refreshed hourly.
+Next.js (App Router) + Tailwind CSS 4 + Motion. Dark by default, static page, GitHub repos refreshed hourly. Animations respect `prefers-reduced-motion`.
 
 ```bash
 npm install
@@ -18,6 +18,7 @@ All content lives in `src/data/profile.ts`.
 | Photo | Save `public/photo.jpg`, then set `photo: "/photo.jpg"` |
 | About text | Set `about: ["paragraph one", "paragraph two"]` |
 | Writing samples | Add entries to `writingSamples` (`title`, optional `outlet`, `href`) |
+| Hero pitch and proof tiles | `hook` and `proof` (each line maps to a fact in Experience / Achievements) |
 | Project details | Add `description` / `href` to `featuredProjects` |
 
 Until set, photo, About and writing samples show dashed placeholder boxes.

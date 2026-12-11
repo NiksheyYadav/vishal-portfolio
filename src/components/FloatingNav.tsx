@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 
-/** Section navigation styled as worksheet tabs along the bottom edge. */
-export function SheetTabs({ tabs }: { tabs: { id: string; label: string }[] }) {
+/** Glass pill navigation floating along the bottom edge. */
+export function FloatingNav({ tabs }: { tabs: { id: string; label: string }[] }) {
   const [active, setActive] = useState<string | null>(null);
 
   useEffect(() => {
@@ -30,9 +30,9 @@ export function SheetTabs({ tabs }: { tabs: { id: string; label: string }[] }) {
   return (
     <nav
       aria-label="Sections"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-line bg-paper/90 backdrop-blur"
+      className="fixed bottom-4 left-1/2 z-40 w-[calc(100vw-1.5rem)] max-w-fit -translate-x-1/2 rounded-full border border-line bg-paper shadow-2xl shadow-black/30"
     >
-      <ul className="no-scrollbar mx-auto flex max-w-6xl overflow-x-auto px-2 sm:px-6">
+      <ul className="no-scrollbar flex items-center gap-1 overflow-x-auto p-1.5">
         {tabs.map((t) => {
           const on = active === t.id;
           return (
@@ -40,10 +40,10 @@ export function SheetTabs({ tabs }: { tabs: { id: string; label: string }[] }) {
               <a
                 href={`#${t.id}`}
                 aria-current={on ? "location" : undefined}
-                className={`block border-x border-b-2 px-4 py-3 text-sm transition-colors sm:px-5 ${
+                className={`block rounded-full px-3.5 py-2.5 text-sm transition-all duration-300 sm:px-4 ${
                   on
-                    ? "border-x-line border-b-accent bg-cell font-semibold text-ink"
-                    : "border-x-transparent border-b-transparent text-muted hover:text-ink"
+                    ? "bg-gradient-to-r from-[#6d3df0] to-[#c026d3] font-semibold text-white shadow-lg shadow-violet/40"
+                    : "text-muted hover:bg-line hover:text-ink"
                 }`}
               >
                 {t.label}

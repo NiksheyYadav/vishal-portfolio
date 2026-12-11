@@ -16,10 +16,10 @@ export function ThemeToggle() {
       type="button"
       onClick={toggle}
       aria-label="Switch between light and dark theme"
-      className="grid size-10 place-items-center border border-line bg-cell text-ink hover:border-accent"
+      className="group grid size-11 place-items-center rounded-full border border-line bg-cell text-ink transition-all hover:rotate-12 hover:border-violet hover:shadow-lg hover:shadow-violet/30 active:scale-90"
     >
       <svg
-        className="size-4 dark:hidden"
+        className="size-[18px] dark:hidden"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
@@ -29,7 +29,7 @@ export function ThemeToggle() {
         <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
       </svg>
       <svg
-        className="hidden size-4 dark:block"
+        className="hidden size-[18px] dark:block"
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"

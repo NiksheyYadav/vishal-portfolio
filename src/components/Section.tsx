@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Reveal } from "./Reveal";
+import { SectionTitle } from "./Reveal";
 
 export function Section({
   id,
@@ -14,17 +14,11 @@ export function Section({
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className="scroll-mt-14 border-t border-line py-16 sm:py-24"
+      className="relative scroll-mt-16 py-20 sm:py-28"
     >
+      <div aria-hidden="true" className="hairline absolute inset-x-0 top-0" />
       <div className="mx-auto max-w-6xl px-5 sm:px-8">
-        <Reveal>
-          <h2
-            id={`${id}-title`}
-            className="font-display text-4xl font-semibold tracking-tight sm:text-5xl"
-          >
-            {title}
-          </h2>
-        </Reveal>
+        <SectionTitle id={`${id}-title`}>{title}</SectionTitle>
         <div className="mt-10 sm:mt-14">{children}</div>
       </div>
     </section>
@@ -41,7 +35,7 @@ export function Placeholder({
 }) {
   return (
     <div
-      className={`border border-dashed border-muted/60 p-5 text-sm leading-relaxed text-muted ${className}`}
+      className={`rounded-2xl border border-dashed border-muted/60 p-5 text-sm leading-relaxed text-muted ${className}`}
     >
       {children}
     </div>
