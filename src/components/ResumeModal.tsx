@@ -161,7 +161,12 @@ export default function ResumeModal({
           </button>
         </div>
 
-        <div className="min-h-0 flex-1 overflow-auto overscroll-contain bg-[#1a1c23] p-3 sm:p-6">
+        <div
+          tabIndex={0}
+          role="region"
+          aria-label="Resume preview, scrollable"
+          className="min-h-0 flex-1 overflow-auto overscroll-contain bg-[#1a1c23] p-3 focus-visible:outline-offset-[-3px] sm:p-6"
+        >
           {!loaded && (
             <p className="py-24 text-center text-sm text-white/60" role="status">
               Loading preview

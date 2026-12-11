@@ -173,14 +173,11 @@ export function initChoreo(): () => void {
 
     await tick();
     if (dead) return;
-    const refresh = () => ScrollTrigger.refresh();
-    window.addEventListener("load", refresh);
-    document.fonts?.ready.then(refresh);
-    kills.push(() => {
-      window.removeEventListener("load", refresh);
-      ScrollTrigger.getAll().forEach((t) => t.kill());
-    });
-    refresh();
+    // One measurement pass once everything is set up (fonts are normally ready by now).
+    await document.fonts?.ready;
+    if (dead) return;
+    kills.push(() => ScrollTrigger.getAll().forEach((t) => t.kill()));
+    ScrollTrigger.refresh();
   })();
 
   return cleanup;

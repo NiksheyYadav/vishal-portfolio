@@ -890,3 +890,199 @@ html[data-vt="fade"]::view-transition-new(root) {
 .veil.out {
   animation: veil-out 0.22s ease both;
 }
+
+/* =====================================================================
+   Liquid glass: frosted, rimmed, light-catching surfaces.
+   - cards and panels blur whatever is behind them, so text stays crisp
+   - a highlight follows the cursor; the sheen on the bar slides as you scroll
+   - shapes soften and grow on hover
+   ===================================================================== */
+[data-stage] {
+  --glass: rgba(255, 255, 255, 0.07);
+  --glass-edge: rgba(255, 255, 255, 0.2);
+}
+[data-stage="insight"] {
+  --glass: rgba(255, 255, 255, 0.28);
+  --glass-edge: rgba(255, 255, 255, 0.6);
+}
+.light [data-stage] {
+  --glass: rgba(255, 255, 255, 0.55);
+  --glass-edge: rgba(255, 255, 255, 0.95);
+}
+.light [data-stage="insight"] {
+  --glass: rgba(255, 255, 255, 0.42);
+}
+
+/* In the dense stages, text keeps a soft halo of the page colour so background dots never touch the letters */
+:is([data-stage="clean"], [data-stage="model"], [data-stage="insight"])
+  :is(h1, h2, h3, p, figcaption) {
+  text-shadow: 0 0 0.6em var(--bg);
+}
+.tile :is(h1, h2, h3, p),
+.panel :is(h1, h2, h3, p),
+.row :is(h1, h2, h3, p) {
+  text-shadow: none !important;
+}
+
+.panel,
+.tile {
+  position: relative;
+  isolation: isolate;
+  border-radius: 1.5rem;
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.16),
+      rgba(255, 255, 255, 0.02) 45%,
+      rgba(255, 255, 255, 0.09)
+    ),
+    var(--glass);
+  border: 1px solid var(--glass-edge);
+  backdrop-filter: blur(14px) saturate(1.5);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.1),
+    0 22px 44px -26px rgba(0, 0, 0, 0.55);
+  transition:
+    transform 0.5s cubic-bezier(0.32, 0.72, 0, 1),
+    border-radius 0.5s cubic-bezier(0.32, 0.72, 0, 1),
+    box-shadow 0.4s,
+    background-color 0.3s;
+}
+.light .panel,
+.light .tile {
+  box-shadow:
+    inset 0 1px 0 #fff,
+    inset 0 -1px 0 rgba(255, 255, 255, 0.5),
+    0 22px 44px -28px rgba(12, 13, 17, 0.35);
+}
+.tile::before,
+.panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(
+    280px circle at var(--mx, 50%) var(--my, 0%),
+    rgba(255, 255, 255, 0.34),
+    rgba(255, 255, 255, 0) 62%
+  );
+}
+.tile:hover::before,
+.panel:hover::before {
+  opacity: 1;
+}
+.tile:hover {
+  background:
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.22),
+      rgba(255, 255, 255, 0.04) 45%,
+      rgba(255, 255, 255, 0.12)
+    ),
+    var(--glass);
+  color: var(--fg);
+  border-radius: 2rem;
+  transform: translateY(-5px) scale(1.015);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.14),
+    0 30px 56px -24px rgba(0, 0, 0, 0.6);
+}
+.tile:active {
+  transform: scale(0.98);
+}
+
+/* Rows (experience, GitHub, achievements) keep a solid-ish panel; no blur layer needed */
+
+/* Top bar and stage list: glass with a sheen that slides as you scroll */
+.hud-pill {
+  background:
+    linear-gradient(
+      115deg,
+      rgba(255, 255, 255, 0.24) 0%,
+      rgba(255, 255, 255, 0.04) 32%,
+      rgba(255, 255, 255, 0.16) 52%,
+      rgba(255, 255, 255, 0.03) 70%,
+      rgba(255, 255, 255, 0.12) 100%
+    ),
+    rgba(18, 19, 24, 0.55);
+  background-size: 260% 100%, auto;
+  background-position: calc(var(--scroll, 0) * 100%) 0, 0 0;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    0 12px 30px -14px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(18px) saturate(1.8);
+}
+.light .hud-pill {
+  background:
+    linear-gradient(
+      115deg,
+      rgba(255, 255, 255, 0.95) 0%,
+      rgba(255, 255, 255, 0.3) 32%,
+      rgba(255, 255, 255, 0.8) 52%,
+      rgba(255, 255, 255, 0.25) 70%,
+      rgba(255, 255, 255, 0.7) 100%
+    ),
+    rgba(255, 255, 255, 0.4);
+  background-size: 260% 100%, auto;
+  background-position: calc(var(--scroll, 0) * 100%) 0, 0 0;
+  color: #0c0d11;
+  border-color: rgba(255, 255, 255, 0.95);
+  box-shadow:
+    inset 0 1px 0 #fff,
+    0 12px 30px -14px rgba(12, 13, 17, 0.4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .tile {
+    transition: none;
+  }
+  .tile:hover {
+    transform: none;
+    border-radius: 1.5rem;
+  }
+  .tile::before,
+  .panel::before {
+    display: none;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .panel,
+  .tile,
+  .hud-pill {
+    backdrop-filter: none;
+  }
+  .panel,
+  .tile {
+    background: var(--panel);
+  }
+}
+@media (prefers-contrast: more) {
+  .panel,
+  .tile,
+  .row {
+    backdrop-filter: none;
+    background: var(--bg);
+    border-color: var(--fg);
+  }
+  :is([data-stage="clean"], [data-stage="model"], [data-stage="insight"])
+    :is(h1, h2, h3, p, figcaption) {
+    text-shadow: none;
+  }
+}
+
+/* Phones: the animated cloud sits behind everything, so keep the glass cheap */
+@media (max-width: 900px) {
+  .panel,
+  .tile {
+    backdrop-filter: blur(8px) saturate(1.3);
+  }
+}

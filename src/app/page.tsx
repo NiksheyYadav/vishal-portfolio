@@ -2,6 +2,7 @@ import Image from "next/image";
 import { Choreo } from "@/components/Choreo";
 import { CommandHost } from "@/components/CommandHost";
 import { CountUp } from "@/components/CountUp";
+import { GlassFx } from "@/components/GlassFx";
 import { Cursor } from "@/components/Cursor";
 import { ProjectArt } from "@/components/ProjectArt";
 import { Scene } from "@/components/Scene";
@@ -17,8 +18,9 @@ import {
   skills,
 } from "@/data/profile";
 import { getRepos } from "@/lib/github";
+import { buildJsonLd } from "@/lib/jsonld";
 
-const wrap = "stage-in mx-auto max-w-[88rem] px-5 sm:px-8 lg:pl-44";
+const wrap = "stage-in mx-auto max-w-[88rem] px-5 sm:px-8 lg:pl-48";
 const h2 = "font-display text-[clamp(2rem,5.4vw,4.2rem)] font-extrabold leading-[1.05] tracking-[-0.03em]";
 
 function formatMonth(iso: string) {
@@ -92,6 +94,12 @@ export default async function Home() {
 
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(buildJsonLd()).replace(/</g, "\\u003c"),
+        }}
+      />
       <a href="#main" className="skip">
         Skip to content
       </a>
@@ -106,6 +114,7 @@ export default async function Home() {
         repos={repos.map((r) => ({ name: r.name, url: r.url }))}
       />
       <Choreo />
+      <GlassFx />
       {resume && <ResumeHost pdf={resume} preview={preview} name={profile.name} />}
 
       <main id="main" className="relative overflow-x-clip">
@@ -302,7 +311,7 @@ export default async function Home() {
                     {s.note ? (
                       <span
                         className={`mono mut w-fit text-sm ${
-                          (s.note === "Learning" || s.note === "In training") ? "rounded-full bg-ac px-2.5 py-0.5 font-bold text-stage" : "text-mut"
+                          s.note === "Learning" ? "rounded-full bg-ac px-2.5 py-0.5 font-bold text-stage" : "text-mut"
                         }`}
                       >
                         {s.note}

@@ -70,7 +70,7 @@ export function Hud({
       {/* Desktop: vertical stage rail */}
       <nav
         aria-label="Pipeline stages"
-        className="rail fixed left-5 top-1/2 z-30 hidden -translate-y-1/2 lg:block"
+        className="hud-pill fixed left-4 top-1/2 z-30 hidden -translate-y-1/2 rounded-3xl px-4 py-4 lg:block"
       >
         <ol className="space-y-5">
           {stageNames.map((n, i) => (
@@ -86,7 +86,7 @@ export function Hud({
               >
                 <span
                   className={`block h-px transition-all duration-300 ${
-                    stage === i ? "w-10 bg-white" : "w-4 bg-white/60 group-hover:w-7"
+                    stage === i ? "w-10 bg-current" : "w-4 bg-current opacity-50 group-hover:w-7"
                   }`}
                 />
                 <span className={stage === i ? "font-bold" : "opacity-70"}>
@@ -99,7 +99,7 @@ export function Hud({
       </nav>
 
       {/* Mobile: compact stage chip */}
-      <div className="safe-bottom pointer-events-none fixed inset-x-0 z-30 flex justify-center lg:hidden">
+      <div aria-hidden="true" className="safe-bottom pointer-events-none fixed inset-x-0 z-30 flex justify-center lg:hidden">
         <p className="hud-pill rounded-full px-4 py-2 font-mono text-xs">
           stage 0{stage + 1}/04 {stageNames[stage]}
         </p>

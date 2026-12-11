@@ -7,9 +7,9 @@
 export const profile = {
   name: "Vishal Kumar Upadhyay",
   /** Roles shown under the name (in order). */
-  roles: ["Data Science & AI Student", "AI MERN Full-Stack Developer, in training"],
+  roles: ["Data Science & AI Engineer", "AI MERN Full-Stack Developer"],
   headline:
-    "Data Science & AI Student | AI MERN Full-Stack Developer (in training) | Python, SQL, MS Excel, Machine Learning, Data Analysis",
+    "Data Science & AI Engineer | AI MERN Full-Stack Developer | Python, SQL, MS Excel, Machine Learning, Data Analysis",
   /** One-line pitch under the name. Every claim maps to a fact below. */
   hook: "Leads teams, wins competitions, and has built machine learning features for real-time fraud detection.",
   /** Proof points shown as hero tiles. Each comes from Experience / Achievements. */
@@ -54,7 +54,7 @@ export const profile = {
 
   /** One string per paragraph. */
   about: [
-    "Vishal is a B.Tech CSE (Data Science) student, 2027 batch, at Shree Guru Gobind Singh University, and also did a B.A. (Hons.) English at DU SOL alongside it.",
+    "Vishal is in the final year of his B.Tech CSE (Data Science), 2027 batch, at Shree Guru Gobind Singh University, and also did a B.A. (Hons.) English at DU SOL alongside it.",
     "He has 4+ years of freelance content writing, has led a team of 7 for two years, and worked on real-time fraud detection ML at Samsung Innovation Campus.",
     "He is doing AI and MERN full-stack training and an internship at AccioJob, and has won 1st prize at Synergy 2024 and 1st position at the PRADARSHAN 4.0 Ideathon.",
   ] as string[] | null,
@@ -105,7 +105,7 @@ export const featuredProjects: {
 ];
 
 export const skills: { name: string; note?: string }[] = [
-  { name: "AI MERN full-stack development", note: "In training" },
+  { name: "AI MERN full-stack development" },
   { name: "MS Excel" },
   { name: "MIS reporting" },
   { name: "SQL" },

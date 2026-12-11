@@ -4,17 +4,38 @@ import "@fontsource-variable/instrument-sans";
 import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
 import { profile } from "@/data/profile";
+import { siteUrl } from "@/lib/site";
 
 const role = profile.roles.join(" and ");
 const description = `${profile.headline}. ${profile.hook} ${profile.batch}.`;
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: `${profile.name} | ${role}`,
   description,
+  applicationName: profile.name,
+  authors: [{ name: profile.name, url: siteUrl }],
+  creator: profile.name,
+  alternates: { canonical: "/" },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+  },
   openGraph: {
+    type: "profile",
+    url: "/",
+    siteName: profile.name,
     title: `${profile.name} | ${role}`,
     description,
-    type: "website",
+    firstName: "Vishal Kumar",
+    lastName: "Upadhyay",
+    locale: "en",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${profile.name} | ${role}`,
+    description,
   },
 };
 

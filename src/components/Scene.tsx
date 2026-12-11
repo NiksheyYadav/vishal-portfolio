@@ -148,7 +148,7 @@ type Pal = Record<string, [number, number, number]>;
 const dark: Pal = {
   uCol0: [0.6, 0.63, 0.7],
   uHot: [1, 0.42, 0.12],
-  uCol1: [1, 1, 1],
+  uCol1: [0.62, 0.72, 1],
   uCl0: [1, 0.42, 0.17],
   uCl1: [0.22, 0.85, 1],
   uCl2: [1, 0.82, 0.25],
@@ -261,7 +261,7 @@ export function Scene() {
           uniforms.uStage.value = eased;
           // calmer cloud behind the denser stages so text stays easy to read
           const e = Math.min(3, Math.max(0, eased));
-          const cloud = e < 1 ? 1 - e * 0.05 : e < 2 ? 0.95 - (e - 1) * 0.2 : 0.75 - (e - 2) * 0.3;
+          const cloud = e < 1 ? 1 - e * 0.5 : e < 2 ? 0.5 - (e - 1) * 0.06 : 0.44 - (e - 2) * 0.1;
           canvas.style.setProperty("--cloud", cloud.toFixed(3));
           uniforms.uTime.value = time * 0.001;
 
