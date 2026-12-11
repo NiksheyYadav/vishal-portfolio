@@ -46,6 +46,8 @@ export const profile = {
    */
   showResume: true,
   resume: "/resume.pdf",
+  /** Image of the resume page shown in the preview (re-render it if the PDF changes). */
+  resumePreview: "/resume-preview.webp",
 
   /** Photo shown in About. Set to null to show the placeholder again. */
   photo: "/photo.jpg" as string | null,

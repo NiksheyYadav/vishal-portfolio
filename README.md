@@ -27,7 +27,7 @@ All content lives in `src/data/profile.ts`.
 
 | Item | How |
 | --- | --- |
-| Resume | `public/resume.pdf` is in place; `showResume` in `src/data/profile.ts` toggles the buttons |
+| Resume | `public/resume.pdf` is in place; `showResume` in `src/data/profile.ts` toggles the buttons. Buttons open a preview sheet (Download, Share, Open PDF) that shows `public/resume-preview.webp`. If you change the PDF, re-render the preview: `pdftoppm -png -r 150 -singlefile public/resume.pdf /tmp/rp` then save `/tmp/rp.png` as `public/resume-preview.webp` |
 | Photo | `public/photo.jpg` is in place; `photo` in `src/data/profile.ts` points to it |
 | About text | Written from the supplied facts; edit `about` in `src/data/profile.ts` |
 | Writing samples | Add entries to `writingSamples`; the section and its nav tab appear automatically once there is one |

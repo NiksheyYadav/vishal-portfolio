@@ -11,6 +11,7 @@ import {
 } from "@/data/profile";
 import { scrollToId } from "@/lib/pipeline";
 import { toggleTheme } from "@/lib/theme";
+import { openResume } from "@/lib/resume";
 
 type Line = { kind: "in" | "out"; text: string };
 
@@ -24,7 +25,7 @@ const HELP = [
   "  achievements  wins",
   "  education     degrees",
   "  contact       how to reach him",
-  "  resume        open the resume",
+  "  resume        preview the resume",
   "  goto <part>   about | skills | education | experience | projects | achievements | contact",
   "  theme         toggle light / dark",
   "  clear, exit",
@@ -93,8 +94,9 @@ export default function Terminal({
       case "resume":
       case "cat":
         if (!profile.showResume) return ["resume is not available right now."];
-        window.open(profile.resume, "_blank", "noopener");
-        return ["opening resume.pdf ..."];
+        onClose();
+        setTimeout(openResume, 120);
+        return ["opening resume preview ..."];
       case "goto": {
         const ok = ["about", "skills", "education", "experience", "projects", "achievements", "contact"];
         if (!ok.includes(arg)) return [`usage: goto <${ok.join(" | ")}>`];

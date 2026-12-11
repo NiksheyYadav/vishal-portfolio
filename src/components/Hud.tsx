@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { getStage, scrollToId, stageNames, subscribeStage } from "@/lib/pipeline";
+import { ResumeLink } from "./ResumeLink";
 import { ThemeToggle } from "./ThemeToggle";
 
 const stageIds = ["top", "stage-clean", "stage-model", "stage-insight"];
@@ -9,11 +10,13 @@ const stageIds = ["top", "stage-clean", "stage-model", "stage-insight"];
 export function Hud({
   name,
   resume,
+  resumePreview,
   onPalette,
 }: {
   name: string;
   resume: string | null;
-  onPalette: () => void;
+  resumePreview: string;
+  onPalette: (from?: DOMRect) => void;
 }) {
   const stage = useSyncExternalStore(subscribeStage, getStage, () => 0);
 
@@ -42,7 +45,7 @@ export function Hud({
           <div className="pointer-events-auto flex items-center gap-2">
             <button
               type="button"
-              onClick={onPalette}
+              onClick={(e) => onPalette(e.currentTarget.getBoundingClientRect())}
               className="hud-pill flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-medium transition-transform active:scale-95"
             >
               <span className="sr-only sm:not-sr-only">Menu</span>
@@ -51,13 +54,13 @@ export function Hud({
               </span>
             </button>
             {resume && (
-              <a
+              <ResumeLink
                 href={resume}
-                download
+                preview={resumePreview}
                 className="hud-pill hidden min-h-11 items-center rounded-full px-4 text-sm font-semibold sm:flex"
               >
                 Resume
-              </a>
+              </ResumeLink>
             )}
             <ThemeToggle />
           </div>

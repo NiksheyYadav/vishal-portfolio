@@ -5,6 +5,8 @@ import { CountUp } from "@/components/CountUp";
 import { Cursor } from "@/components/Cursor";
 import { ProjectArt } from "@/components/ProjectArt";
 import { Scene } from "@/components/Scene";
+import { ResumeHost } from "@/components/ResumeHost";
+import { ResumeLink } from "@/components/ResumeLink";
 import { Scr } from "@/components/Scr";
 import {
   achievements,
@@ -46,7 +48,7 @@ function StageIntro({
   line: string;
 }) {
   return (
-    <div className="relative flex items-end justify-between gap-6 border-b border-ln pb-8 pt-24">
+    <div className="relative flex items-end justify-between gap-6 border-b border-ln pb-8 pt-40">
       <div>
         <p className="label flex flex-wrap gap-x-4">
           <span>stage {n} of 04</span>
@@ -69,6 +71,7 @@ export default async function Home() {
   const { links } = profile;
   const nameWords = profile.name.split(" ");
   const resume = profile.showResume ? profile.resume : null;
+  const preview = profile.resumePreview;
 
   const jump = [
     { label: "Home", id: "top", hint: "01 raw" },
@@ -84,7 +87,7 @@ export default async function Home() {
     { label: "Send an email", href: `mailto:${links.email}`, hint: links.email },
     { label: "Open LinkedIn", href: links.linkedin },
     { label: "Open GitHub", href: links.github },
-    ...(resume ? [{ label: "Download resume", href: resume }] : []),
+    ...(resume ? [{ label: "View resume", resume: true }] : []),
   ];
 
   return (
@@ -97,11 +100,13 @@ export default async function Home() {
       <CommandHost
         name={profile.name}
         resume={resume}
+        resumePreview={preview}
         jump={jump}
         links={actions}
         repos={repos.map((r) => ({ name: r.name, url: r.url }))}
       />
       <Choreo />
+      {resume && <ResumeHost pdf={resume} preview={preview} name={profile.name} />}
 
       <main id="main" className="relative overflow-x-clip">
         {/* ============ Stage 1: raw data ============ */}
@@ -182,9 +187,9 @@ export default async function Home() {
                 Get in touch
               </a>
               {resume && (
-                <a href={resume} download className="btn">
+                <ResumeLink href={resume} preview={preview} className="btn">
                   Resume
-                </a>
+                </ResumeLink>
               )}
               <a href={links.linkedin} className="btn" rel="noopener noreferrer">
                 LinkedIn
@@ -211,7 +216,7 @@ export default async function Home() {
               <figure data-reveal>
                 {profile.photo ? (
                   <div className="frame">
-                    <div className="relative aspect-[4/5] overflow-hidden bg-black/20">
+                    <div className="photo-shape relative aspect-[4/5] bg-black/20">
                       <Image
                         data-parallax
                         src={profile.photo}
@@ -223,7 +228,7 @@ export default async function Home() {
                     </div>
                   </div>
                 ) : (
-                  <div className="frame grid aspect-[4/5] place-items-center border border-dashed border-ln p-6 text-center text-sm text-mut">
+                  <div className="frame photo-shape grid aspect-[4/5] place-items-center border border-dashed border-ln p-6 text-center text-sm text-mut">
                     Add a photo at public/photo.jpg
                   </div>
                 )}
@@ -504,9 +509,9 @@ export default async function Home() {
                 </li>
                 {resume && (
                   <li>
-                    <a href={resume} download className="btn">
-                      Download resume
-                    </a>
+                    <ResumeLink href={resume} preview={preview} className="btn">
+                      View resume
+                    </ResumeLink>
                   </li>
                 )}
               </ul>
