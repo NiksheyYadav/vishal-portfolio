@@ -9,7 +9,7 @@ export const profile = {
   headline:
     "Data Science & AI Student | Python, SQL, MS Excel, Machine Learning, Data Analysis",
   /** One-line pitch under the name. Every claim maps to a fact below. */
-  hook: "Leads teams, wins competitions, and has built machine learning for real-time fraud detection.",
+  hook: "Leads teams, wins competitions, and has built machine learning features for real-time fraud detection.",
   /** Proof points shown as hero tiles. Each comes from Experience / Achievements. */
   proof: [
     { value: "1st", label: "Prize at Synergy 2024, among 504 participants" },
@@ -48,10 +48,14 @@ export const profile = {
   /** Photo shown in About. Set to null to show the placeholder again. */
   photo: "/photo.jpg" as string | null,
 
-  /** PLACEHOLDER: one string per paragraph. */
-  about: null as string[] | null,
+  /** One string per paragraph. */
+  about: [
+    "Vishal is a B.Tech CSE (Data Science) student, 2027 batch, at Shree Guru Gobind Singh University, and also did a B.A. (Hons.) English at DU SOL alongside it.",
+    "He has 4+ years of freelance content writing, has led a team of 7 for two years, and worked on real-time fraud detection ML at Samsung Innovation Campus.",
+    "He is doing AI and full-stack training at AccioJob, and has won 1st prize at Synergy 2024 and 1st position at the PRADARSHAN 4.0 Ideathon.",
+  ] as string[] | null,
 
-  /** PLACEHOLDER: add { title, outlet?, href? } entries. */
+  /** Add { title, outlet?, href? } entries to show the Writing section (hidden while empty). */
   writingSamples: [] as { title: string; outlet?: string; href?: string }[],
 };
 
@@ -137,7 +141,7 @@ export const education = [
   },
 ];
 
-export const tabs = [
+const allTabs = [
   { id: "about", label: "About" },
   { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },
@@ -147,3 +151,8 @@ export const tabs = [
   { id: "writing", label: "Writing" },
   { id: "contact", label: "Contact" },
 ];
+
+/** Navigation tabs; Writing only appears once there are samples. */
+export const tabs = allTabs.filter(
+  (t) => t.id !== "writing" || profile.writingSamples.length > 0,
+);

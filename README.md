@@ -16,12 +16,12 @@ All content lives in `src/data/profile.ts`.
 | --- | --- |
 | Resume | `public/resume.pdf` is in place; `showResume` in `src/data/profile.ts` toggles the buttons |
 | Photo | `public/photo.jpg` is in place; `photo` in `src/data/profile.ts` points to it |
-| About text | Set `about: ["paragraph one", "paragraph two"]` |
-| Writing samples | Add entries to `writingSamples` (`title`, optional `outlet`, `href`) |
+| About text | Written from the supplied facts; edit `about` in `src/data/profile.ts` |
+| Writing samples | Add entries to `writingSamples`; the section and its nav tab appear automatically once there is one |
 | Hero pitch and proof tiles | `hook` and `proof` (each line maps to a fact in Experience / Achievements) |
 | Project details | Add `description` / `href` to `featuredProjects` |
 
-Until set, photo, About and writing samples show dashed placeholder boxes.
+Writing samples are hidden until some are added.
 
 ## GitHub projects
 

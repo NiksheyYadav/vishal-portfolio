@@ -434,8 +434,8 @@ export default async function Home() {
           </ul>
         </Section>
 
-        <Section id="writing" title="Writing samples">
-          {profile.writingSamples.length ? (
+        {profile.writingSamples.length > 0 && (
+          <Section id="writing" title="Writing samples">
             <ul className="grid gap-5 md:grid-cols-2">
               {profile.writingSamples.map((w) => (
                 <Reveal as="li" key={w.title}>
@@ -456,19 +456,8 @@ export default async function Home() {
                 </Reveal>
               ))}
             </ul>
-          ) : (
-            <Reveal>
-              <Placeholder className="max-w-[62ch]">
-                <strong className="block text-base text-ink">
-                  Writing samples
-                </strong>
-                Links to published or client-approved pieces from his freelance
-                content writing. Add them as <code>writingSamples</code> in{" "}
-                <code>src/data/profile.ts</code>.
-              </Placeholder>
-            </Reveal>
-          )}
-        </Section>
+          </Section>
+        )}
 
         <Section id="contact" title="Contact">
           <Reveal>
