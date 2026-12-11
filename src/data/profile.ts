@@ -39,10 +39,10 @@ export const profile = {
   githubUser: "Vishal-star24",
 
   /**
-   * Resume buttons are hidden until the PDF exists.
-   * To turn them on: put the file at /public/resume.pdf and set showResume to true.
+   * Resume buttons show when this is true (public/resume.pdf must exist).
+   * Set to false to hide them.
    */
-  showResume: false,
+  showResume: true,
   resume: "/resume.pdf",
 
   /** PLACEHOLDER: put a photo at /public/photo.jpg, then set this to "/photo.jpg". */

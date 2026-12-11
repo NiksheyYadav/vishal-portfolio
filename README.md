@@ -14,7 +14,7 @@ All content lives in `src/data/profile.ts`.
 
 | Item | How |
 | --- | --- |
-| Resume | Put the PDF at `public/resume.pdf`, then set `showResume: true` (buttons are hidden until then so the live site has no broken link) |
+| Resume | `public/resume.pdf` is in place; `showResume` in `src/data/profile.ts` toggles the buttons |
 | Photo | Save `public/photo.jpg`, then set `photo: "/photo.jpg"` |
 | About text | Set `about: ["paragraph one", "paragraph two"]` |
 | Writing samples | Add entries to `writingSamples` (`title`, optional `outlet`, `href`) |
