@@ -239,7 +239,7 @@ export default async function Home() {
                     alt={`Portrait of ${profile.name}`}
                     width={576}
                     height={720}
-                    className="relative aspect-[4/5] w-full rounded-[1.65rem] object-cover"
+                    className="relative aspect-[4/5] w-full rounded-[1.65rem] object-cover object-[50%_15%]"
                   />
                 ) : (
                   <div className="relative grid aspect-[4/5] w-full place-items-center rounded-[1.65rem] bg-paper p-6 text-center text-sm leading-relaxed text-muted">

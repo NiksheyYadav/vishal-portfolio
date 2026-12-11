@@ -15,7 +15,7 @@ All content lives in `src/data/profile.ts`.
 | Item | How |
 | --- | --- |
 | Resume | `public/resume.pdf` is in place; `showResume` in `src/data/profile.ts` toggles the buttons |
-| Photo | Save `public/photo.jpg`, then set `photo: "/photo.jpg"` |
+| Photo | `public/photo.jpg` is in place; `photo` in `src/data/profile.ts` points to it |
 | About text | Set `about: ["paragraph one", "paragraph two"]` |
 | Writing samples | Add entries to `writingSamples` (`title`, optional `outlet`, `href`) |
 | Hero pitch and proof tiles | `hook` and `proof` (each line maps to a fact in Experience / Achievements) |

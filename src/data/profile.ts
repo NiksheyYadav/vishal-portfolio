@@ -45,8 +45,8 @@ export const profile = {
   showResume: true,
   resume: "/resume.pdf",
 
-  /** PLACEHOLDER: put a photo at /public/photo.jpg, then set this to "/photo.jpg". */
-  photo: null as string | null,
+  /** Photo shown in About. Set to null to show the placeholder again. */
+  photo: "/photo.jpg" as string | null,
 
   /** PLACEHOLDER: one string per paragraph. */
   about: null as string[] | null,
