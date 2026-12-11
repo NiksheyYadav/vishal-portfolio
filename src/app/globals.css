@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --paper: #f7f8fa;
+  --cell: #ffffff;
+  --line: #d9dee6;
+  --ink: #12161c;
+  --muted: #566070;
+  --accent: #2456f5;
+  --hl: #ffe27a;
+  --hl-ink: #3b2f00;
+}
+
+.dark {
+  color-scheme: dark;
+  --paper: #0e1116;
+  --cell: #151a22;
+  --line: #28303c;
+  --ink: #e8ecf2;
+  --muted: #9aa4b2;
+  --accent: #7b9cff;
+  --hl: #e6c64a;
+  --hl-ink: #1f1800;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-cell: var(--cell);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-hl: var(--hl);
+  --color-hl-ink: var(--hl-ink);
+  --font-sans: "Instrument Sans Variable", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque Variable", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--hl);
+  color: var(--hl-ink);
+}
+
+/* Faint worksheet grid behind the hero, fading out downward. */
+.sheet-bg {
+  background-image:
+    linear-gradient(to right, var(--line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  opacity: 0.55;
+  mask-image: linear-gradient(to bottom, #000 10%, transparent 85%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 10%, transparent 85%);
+}
+
+/* The active cell: the one memorable element on the page. */
+.active-cell {
+  position: relative;
+  display: inline-block;
+}
+.active-cell::before {
+  content: "";
+  position: absolute;
+  inset: -0.5rem -0.9rem;
+  border: 2px solid var(--accent);
+  pointer-events: none;
+}
+.active-cell::after {
+  content: "";
+  position: absolute;
+  right: calc(-0.9rem - 4px);
+  bottom: calc(-0.5rem - 4px);
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border: 1.5px solid var(--paper);
+  pointer-events: none;
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* One orchestrated entrance: outline draws, handle lands, cells fill in. */
+@media (prefers-reduced-motion: no-preference) {
+  .active-cell::before {
+    animation: draw 0.9s cubic-bezier(0.65, 0, 0.2, 1) 0.15s backwards;
+  }
+  .active-cell::after {
+    animation: pop 0.3s ease-out 1s backwards;
+  }
+  .fill-in {
+    animation: fill 0.5s ease-out backwards;
+    animation-delay: calc(0.9s + var(--i, 0) * 70ms);
+  }
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(10px);
+    transition:
+      opacity 0.6s ease,
+      transform 0.6s ease;
+    transition-delay: var(--d, 0ms);
+  }
+  .js .reveal[data-in] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes draw {
+  from {
+    clip-path: inset(0 100% 100% 0);
+  }
+  to {
+    clip-path: inset(-6px -6px -6px -6px);
+  }
+}
+@keyframes pop {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes fill {
+  from {
+    opacity: 0;
+    background-color: var(--hl);
+  }
+  to {
+    opacity: 1;
+  }
+}
